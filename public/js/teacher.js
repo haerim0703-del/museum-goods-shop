@@ -21,9 +21,9 @@
     const create = async (e) => {
       if (!/^\d{4,8}$/.test(pin.value)) { err1.textContent = '관리자 PIN은 숫자 4~8자리로 정해 주세요.'; return; }
       if (pin.value !== pin2.value) { err1.textContent = 'PIN 두 개가 서로 달라요.'; return; }
-      e.currentTarget.disabled = true;
+      const btn = e.currentTarget; btn.disabled = true;
       const r = await api('/api/room', { title: title.value.trim(), pin: pin.value });
-      e.currentTarget.disabled = false;
+      btn.disabled = false;
       if (!r.ok) { err1.textContent = r.msg; return; }
       saveRoom(r.code, title.value.trim() || '우리 반 박물관 굿즈샵', r.token);
       openDash(r.code);
@@ -50,7 +50,8 @@
           h('label', { class: 'lbl' }, '관리자 PIN 정하기'), pin, h('div', { style: 'height:8px' }), pin2,
           h('div', { class: 'hint' }, '다른 기기에서 관리자 화면에 들어올 때 입장 코드와 함께 필요해요. 잊지 않게 적어 두세요.'),
           h('div', { style: 'height:14px' }), h('button', { class: 'btn block', onclick: create }, '공간 열기'), err1),
-        h('div', { class: 'card', style: 'max-width:none' }, h('h2', { style: 'font-size:22px' }, '🔑 만든 공간 관리하기'),
+        h('div', { class: 'card', style: 'max-width:none' }, h('h2', { style: 'font-size:22px' }, '🔑 이미 만든 공간에 다시 들어가기'),
+          h('div', { class: 'hint' }, '처음이라면 왼쪽에서 공간을 만드세요. 입장 코드는 공간을 만들면 자동으로 생겨요.'),
           h('label', { class: 'lbl' }, '입장 코드'), code, h('label', { class: 'lbl' }, '관리자 PIN'), lpin,
           h('div', { style: 'height:14px' }), h('button', { class: 'btn teal block', onclick: login }, '관리자 화면 열기'), err2)),
       restoreCard()
